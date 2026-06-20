@@ -1,0 +1,10 @@
+{
+  "id_solicitacao":"SOL-20260601-0001",
+  "status":"pendente",
+  "email_funcionario":"diego.portilho@bb.com.br",
+  "nome_funcionario":"Diego Portilho - Solicitante",
+  "tipo":"aprovacao",
+  "mensagem":"Diego solicita despacho de ferias do dia 30/07 ate 22/08",
+  "aprovador":"geanemariasantos@bb.com.br",
+  "nome_aprovador":"Geane Maria"
+}

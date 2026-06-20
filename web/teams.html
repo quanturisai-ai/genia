@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teams — simulação do assistente</title>
+  <style>
+    :root {
+      --ref-w: 1919;
+      --ref-h: 1200;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #f3f2f1;
+    }
+    .teams-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .teams-frame {
+      position: relative;
+      width: min(100vw, calc(100vh * var(--ref-w) / var(--ref-h)));
+      height: min(100vh, calc(100vw * var(--ref-h) / var(--ref-w)));
+      max-width: 100%;
+      max-height: 100%;
+    }
+    .teams-bg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+    .teams-chat-embed {
+      position: absolute;
+      top: 61px;
+      left: 260px;
+      right: 5px;
+      bottom: 43px;
+      border: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+    .teams-chat-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="teams-stage">
+    <div class="teams-frame">
+      <img
+        class="teams-bg"
+        src="/teams/tela_teams.png"
+        alt=""
+        width="1919"
+        height="1200"
+        draggable="false"
+      />
+      <div class="teams-chat-embed" aria-label="Chat do assistente">
+        <iframe
+          src="/agent/?embed=teams"
+          title="Assistente de férias"
+          allow="clipboard-write"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,552 @@
+/* Layout /ai — sidebar retrátil (canais + tracing) + palco central */
+
+html.ai-page,
+html.ai-page body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body.ai-page {
+  display: flex;
+  flex-direction: column;
+}
+
+body.ai-page > .err-banner-ai {
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+body.ai-page > .ai-shell {
+  flex: 1 1 auto;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* Sidebar esquerda — retrátil, empurra o palco (sem overlay) */
+.ai-sidebar {
+  flex: 0 0 auto;
+  width: 0;
+  min-width: 0;
+  max-width: min(420px, 100vw);
+  overflow: hidden;
+  transition: width 0.22s ease, border-color 0.22s ease;
+  border-right-width: 0;
+  border-right-style: solid;
+}
+
+.ai-shell.sidebar-open .ai-sidebar {
+  width: min(420px, 100vw);
+  border-right-width: 1px;
+}
+
+.ai-shell.sidebar-closed .ai-sidebar {
+  width: 0;
+  border-right-width: 0;
+}
+
+.ai-sidebar-tracing {
+  min-height: 0;
+}
+
+.ai-tracing-inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+.ai-tracing-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.ai-sidebar-tracing,
+.ai-sidebar-tracing .ai-tracing-scroll {
+  color: #64748b;
+}
+
+.ai-tracing-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Palco central + toggle da sidebar */
+.ai-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.ai-sidebar-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 25;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--plata-navy);
+  box-shadow: 0 2px 10px rgba(0, 62, 92, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+
+.ai-sidebar-toggle:hover {
+  background: #f8fafc;
+  box-shadow: 0 4px 14px rgba(0, 62, 92, 0.14);
+}
+
+.ai-sidebar-channels [data-channel-pill] {
+  display: flex !important;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+.ai-sidebar-channel.channel-pill-active {
+  color: var(--plata-yellow) !important;
+  background: var(--plata-navy) !important;
+}
+
+.ai-sidebar-channel.channel-pill-inactive {
+  color: var(--plata-muted) !important;
+  background: transparent !important;
+}
+
+.ai-sidebar-channel.channel-pill-inactive:hover {
+  background: rgba(0, 62, 92, 0.06) !important;
+}
+
+.ai-sidebar-foot__inner {
+  min-width: 0;
+}
+
+.ai-sidebar-foot__settings {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: #475569;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.35rem;
+  margin: -0.35rem -0.5rem;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ai-sidebar-foot__settings:hover {
+  background: rgba(15, 23, 42, 0.05);
+  color: #334155;
+}
+
+.ai-sidebar-foot__settings-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.ai-sidebar-foot__stream {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.125rem;
+}
+
+.ai-sidebar-foot__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 10px;
+  font-weight: 500;
+  color: #64748b;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ai-sidebar-foot__dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: #94a3b8;
+  animation: ai-sidebar-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ai-sidebar-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.ai-sidebar-foot__trace {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  line-height: 1.3;
+  color: #94a3b8;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 58%;
+}
+
+.ai-sidebar-foot .ai-session-hint {
+  margin: 0;
+  padding: 0.5rem 0.5rem 0.35rem;
+  border-radius: 0.375rem;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.ai-sidebar-foot .ai-session-hint--ok,
+.ai-sidebar-foot .ai-session-hint--dev,
+.ai-sidebar-foot .ai-session-hint--warn {
+  color: #64748b;
+}
+
+.ai-session-hint {
+  display: block;
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--plata-muted);
+  padding: 0 2px;
+  word-break: break-word;
+}
+
+.ai-session-hint[hidden] {
+  display: none !important;
+}
+
+.ai-session-hint--ok {
+  color: #065f46;
+}
+
+.ai-session-hint--dev {
+  color: #92400e;
+}
+
+.ai-session-hint--warn {
+  color: #b71c1c;
+}
+
+.ai-session-hint--warn a {
+  color: inherit;
+  font-weight: 600;
+}
+
+body.ai-page .ai-shell > .ai-stage {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+body.ai-page .ai-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Setas do carrossel */
+.ai-carousel-arrow {
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+  min-width: calc(var(--spacing) * 8);
+  min-height: calc(var(--spacing) * 8);
+  padding: 0;
+}
+
+/* Palco central — altura fixa para Teams/WA */
+.ai-channel-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: min(560px, calc(100vh - 120px));
+  height: min(820px, calc(100vh - 80px));
+  overflow: hidden;
+}
+
+.ai-channel-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+
+#channelTrack > .ai-channel-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: auto;
+  overflow-x: hidden;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 0.25rem;
+  z-index: 0;
+}
+
+#channelTrack > .ai-channel-slide:not(.channel-slide-active) {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+#channelTrack > .ai-channel-slide.channel-slide-active {
+  display: flex !important;
+  visibility: visible !important;
+  z-index: 2;
+}
+
+.ai-channel-slide > .h-full.w-full {
+  width: 100%;
+  height: 100%;
+  min-height: min(520px, calc(100vh - 140px));
+  flex: 1 1 auto;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.bb-assistant-avatar__logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+.ai-sidebar .bb-assistant-avatar__logo {
+  width: 20px;
+  height: 20px;
+}
+
+#slideWeb.ai-slide-web h1 .bb-assistant-avatar__logo {
+  width: 24px;
+  height: 24px;
+}
+
+/* Avatar BB - Pessoas (fundo #FCFC30 + logo navy) */
+.bb-assistant-avatar .bb-assistant-avatar__logo {
+  width: 58%;
+  height: auto;
+}
+
+.bb-assistant-avatar.h-9.w-9 .bb-assistant-avatar__logo {
+  width: 56%;
+}
+
+.bb-assistant-avatar.h-8.w-8 .bb-assistant-avatar__logo {
+  width: 58%;
+}
+
+.bb-assistant-avatar.h-7.w-7 .bb-assistant-avatar__logo {
+  width: 60%;
+}
+
+/* Slide Web — tipografia Banco do Brasil */
+#slideWeb.ai-slide-web,
+#slideWeb.ai-slide-web button,
+#slideWeb.ai-slide-web input,
+#slideWeb.ai-slide-web textarea {
+  font-family: 'BB Textos', system-ui, sans-serif;
+}
+
+#slideWeb.ai-slide-web :is(h1, h2, h3) {
+  font-family: 'BB Titulos', 'BB Textos', system-ui, sans-serif;
+}
+
+#slideWeb.ai-slide-web h1 {
+  font-weight: 800;
+}
+
+/* Barra Plata.IA — botões e ícones 23px */
+#slideWeb.ai-slide-web .ai-plata-toolbar .ai-plata-header-btn {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+  min-height: 23px;
+  padding: 0;
+}
+
+#slideWeb.ai-slide-web .ai-plata-toolbar .ai-plata-header-btn svg {
+  width: 23px;
+  height: 23px;
+}
+
+#slideWeb.ai-slide-web .ai-plata-toolbar {
+  gap: 10px;
+}
+
+#slideWeb.ai-slide-web #btnReset.ai-plata-header-btn {
+  margin-right: 10px;
+}
+
+#slideWeb.ai-slide-web h2 {
+  font-weight: 700;
+}
+
+#slideWeb.ai-slide-web .font-medium {
+  font-weight: 500;
+}
+
+#slideWeb.ai-slide-web .font-semibold {
+  font-weight: 500;
+}
+
+#slideWeb.ai-slide-web .font-bold {
+  font-weight: 700;
+}
+
+#slideWeb.ai-slide-web .font-extrabold {
+  font-weight: 500;
+  font-size: 23px;
+}
+
+#slideWeb .relative.max-w-\[1100px\] {
+  width: 75%;
+  max-width: 75%;
+}
+
+#slideWeb .relative.w-full.rounded-2xl {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0;
+  border-radius: 10px !important;
+}
+
+#slideTeams .font-teams {
+  width: 100%;
+  max-width: min(1280px, 100%);
+  height: 100%;
+  max-height: 100%;
+  min-height: min(520px, calc(100vh - 140px));
+}
+
+#slideTeams .font-teams > .flex.h-full {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+#slideTeams .w-\[300px\] {
+  flex-shrink: 0;
+}
+
+#slideWa .font-wa {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#slideWa .font-wa > .relative {
+  flex-shrink: 0;
+}
+
+.err-banner-ai {
+  display: none;
+  margin: 0 1rem 0.25rem;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef2f2;
+  color: #b71c1c;
+  font-size: 13px;
+  border: 1px solid rgba(183, 28, 28, 0.12);
+}
+
+.err-banner-ai.visible {
+  display: block !important;
+}
+
+#tracingSection #obsDynamic .obs-entry {
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #64748b;
+}
+
+#tracingSection #obsDynamic .obs-entry.fail,
+#tracingSection #obsDynamic .obs-entry.ok {
+  border-left: 3px solid #cbd5e1;
+}
+
+
+.ai-bubble-md :is(h1, h2, h3) {
+  margin: 0.45em 0 0.3em;
+  font-size: 1.05em;
+}
+
+.ai-bubble-md ul,
+.ai-bubble-md ol {
+  margin: 0.35em 0;
+  padding-left: 1.15em;
+}
+
+.ai-bubble-md code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.ai-bubble-md pre {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 8px;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 0.85em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-channel-slide,
+  .ai-sidebar,
+  .ai-sidebar-toggle {
+    transition: none;
+  }
+}

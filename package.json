@@ -1,0 +1,20 @@
+{
+  "name": "registro-ferias-local",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "restart": "powershell -NoProfile -ExecutionPolicy Bypass -File ./restart.ps1",
+    "build:ai": "node scripts/extract-interface-panels.mjs && node scripts/build-ai-html.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^16.6.1",
+    "selfsigned": "^5.5.0",
+    "zod": "^4.4.3"
+  }
+}

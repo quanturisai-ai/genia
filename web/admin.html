@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Console Admin — Agente RH</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #818cf8; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); padding: 20px; }
+    h1 { font-size: 1.25rem; }
+    nav a { color: var(--accent); margin-right: 16px; }
+    section { background: var(--card); border-radius: 12px; padding: 16px; margin: 16px 0; }
+    pre, textarea { background: #0b1220; padding: 12px; border-radius: 8px; overflow: auto; font-size: 12px; }
+    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+    select, input { padding: 8px; border-radius: 6px; border: 1px solid #334155; background: #0b1220; color: var(--text); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <h1>Console técnico — Agente RH</h1>
+  <nav>
+    <a href="/agent">Chat</a>
+    <a href="/agent/configuracao">Configuração</a>
+    <a href="/test">Testes gateway</a>
+  </nav>
+
+  <section>
+    <h2>Ferramentas (Registry / MCP)</h2>
+    <div id="toolsList">Carregando…</div>
+  </section>
+
+  <section class="grid">
+    <div>
+      <h2>Testar ferramenta</h2>
+      <p>
+        <select id="toolName"></select>
+      </p>
+      <textarea id="toolArgs" rows="10" style="width:100%">{}</textarea>
+      <p><button type="button" id="runTool">Executar</button></p>
+    </div>
+    <div>
+      <h2>Resultado (envelope)</h2>
+      <pre id="toolOut">—</pre>
+    </div>
+  </section>
+
+  <section>
+    <h2>RAG — Catálogo GSV</h2>
+    <input id="ragQ" placeholder="Busca (ex.: folha pagamento)" style="width:60%" />
+    <button type="button" id="ragSearch">Buscar</button>
+    <pre id="ragOut" style="margin-top:12px">—</pre>
+  </section>
+
+  <section>
+    <h2>Traces recentes</h2>
+    <table>
+      <thead><tr><th>traceId</th><th>quando</th><th>ok</th><th></th></tr></thead>
+      <tbody id="tracesBody"></tbody>
+    </table>
+    <pre id="traceDetail" style="margin-top:12px">Selecione um trace.</pre>
+  </section>
+
+  <script>
+    const toolsList = document.getElementById('toolsList');
+    const toolName = document.getElementById('toolName');
+    const toolArgs = document.getElementById('toolArgs');
+    const toolOut = document.getElementById('toolOut');
+
+    async function loadTools() {
+      const r = await fetch('/api/admin/v1/tools', { credentials: 'same-origin' });
+      const d = await r.json();
+      if (!r.ok) { toolsList.textContent = d.error || 'Erro'; return; }
+      toolName.innerHTML = d.tools.map((t) => `<option value="${t.name}">${t.name}</option>`).join('');
+      toolsList.innerHTML = '<table><tr><th>Nome</th><th>Domínio</th><th>Mutating</th></tr>' +
+        d.tools.map((t) => `<tr><td>${t.name}</td><td>${t.domain||''}</td><td>${t.mutating?'sim':'não'}</td></tr>`).join('') +
+        '</table>';
+    }
+
+    document.getElementById('runTool').onclick = async () => {
+      let args = {};
+      try { args = JSON.parse(toolArgs.value || '{}'); } catch (e) { toolOut.textContent = 'JSON inválido'; return; }
+      const r = await fetch('/api/admin/v1/tools/run', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: toolName.value, args }),
+      });
+      toolOut.textContent = JSON.stringify(await r.json(), null, 2);
+    };
+
+    document.getElementById('ragSearch').onclick = async () => {
+      const q = encodeURIComponent(document.getElementById('ragQ').value);
+      const r = await fetch(`/api/admin/v1/rag/search?q=${q}`, { credentials: 'same-origin' });
+      document.getElementById('ragOut').textContent = JSON.stringify(await r.json(), null, 2);
+    };
+
+    async function loadTraces() {
+      const r = await fetch('/api/agent/v1/traces', { credentials: 'same-origin' });
+      const d = await r.json();
+      const tbody = document.getElementById('tracesBody');
+      tbody.innerHTML = (d.traces || []).map((t) =>
+        `<tr><td><code>${t.traceId.slice(0,8)}…</code></td><td>${t.at||''}</td><td>${t.ok?'ok':'erro'}</td>
+         <td><button data-id="${t.traceId}">ver</button></td></tr>`).join('');
+      tbody.querySelectorAll('button').forEach((btn) => {
+        btn.onclick = async () => {
+          const id = btn.getAttribute('data-id');
+          const tr = await fetch(`/api/agent/v1/trace/${id}`, { credentials: 'same-origin' });
+          document.getElementById('traceDetail').textContent = JSON.stringify(await tr.json(), null, 2);
+        };
+      });
+    }
+
+    loadTools();
+    loadTraces();
+  </script>
+</body>
+</html>

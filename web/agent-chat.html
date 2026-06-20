@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Assistente de férias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.12);
+      --bg-page: #f8fafc;
+      --chat-bg: rgba(255, 255, 255, 0.72);
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --glass-border: rgba(0, 0, 0, 0.06);
+      --ai-bubble: #ffffff;
+      --user-bubble: #4f46e5;
+      --err: #b71c1c;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: "Inter", -apple-system, system-ui, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(at 0% 0%, hsla(253, 16%, 7%, 0) 0, transparent 50%),
+        radial-gradient(at 50% 0%, hsla(225, 39%, 30%, 0.1) 0, transparent 50%),
+        radial-gradient(at 100% 0%, hsla(339, 49%, 30%, 0.05) 0, transparent 50%);
+      min-height: 100%;
+      height: 100%;
+      max-height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: stretch;
+      padding: 0;
+      margin: 0;
+      color: var(--text-main);
+    }
+    .chat-container {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--chat-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+    }
+    #chatHeader.chat-nav-expand {
+      flex-shrink: 0;
+      padding: 12px 20px 16px;
+      background: rgba(255, 255, 255, 0.35);
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 16px;
+    }
+    #chatHeader.chat-nav-expand nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin: 0 10px;
+      transition: color 0.2s ease;
+    }
+    #chatHeader.chat-nav-expand nav a:hover {
+      color: var(--primary-hover);
+    }
+    #chatHeader .nav-reset {
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      margin: 0 4px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    #chatHeader .nav-reset:hover {
+      color: var(--primary-hover);
+      background: rgba(255, 255, 255, 0.92);
+    }
+    #chatHeader .nav-reset:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .err-in-chat {
+      flex-shrink: 0;
+      padding: 12px 20px 0;
+    }
+    .err-banner {
+      background: linear-gradient(135deg, #fef2f2 0%, #fce7f3 100%);
+      color: var(--err);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      display: none;
+      border: 1px solid rgba(183, 28, 28, 0.12);
+    }
+    .err-banner.visible {
+      display: block;
+    }
+    .auth-banner {
+      margin: 0 20px 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      border: 1px solid transparent;
+    }
+    .auth-banner[hidden] {
+      display: none;
+    }
+    .auth-banner--ok {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: rgba(6, 95, 70, 0.15);
+    }
+    .auth-banner--dev {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: rgba(146, 64, 14, 0.18);
+    }
+    .auth-banner--warn {
+      background: #fef2f2;
+      color: #b71c1c;
+      border-color: rgba(183, 28, 28, 0.12);
+    }
+    .auth-banner--warn a {
+      color: inherit;
+      font-weight: 600;
+    }
+    .chat-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      overflow: hidden;
+    }
+    .bastidores {
+      flex: 0 0 280px;
+      max-width: 36%;
+      border-left: 1px solid var(--glass-border);
+      background: rgba(248, 250, 252, 0.95);
+      display: flex;
+      flex-direction: column;
+      font-size: 0.75rem;
+    }
+    .bastidores.is-collapsed { display: none; }
+    .bastidores header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .bastidores header button {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+    }
+    .bast-log {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px;
+      color: #334155;
+    }
+    .bast-entry {
+      margin-bottom: 8px;
+      padding: 6px 8px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+    .bast-entry.ok { border-left: 3px solid #16a34a; }
+    .bast-entry.fail { border-left: 3px solid #dc2626; }
+    body.embed-teams .bastidores { display: none; }
+    #log.messages-area {
+      flex: 1 1 0;
+      min-height: 0;
+      padding: 16px 20px 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+    #log.messages-area::-webkit-scrollbar {
+      width: 5px;
+    }
+    #log.messages-area::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 10px;
+    }
+    .msg {
+      max-width: 78%;
+      padding: 14px 20px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: var(--user-bubble);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--ai-bubble);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+      border-bottom-left-radius: 4px;
+    }
+    .msg.assistant :is(h1, h2, h3) {
+      margin: 0.55em 0 0.35em;
+      font-size: 1.05em;
+    }
+    .msg.assistant ul,
+    .msg.assistant ol {
+      margin: 0.4em 0;
+      padding-left: 1.2em;
+    }
+    .msg.assistant code {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    .msg.assistant pre {
+      background: rgba(0, 0, 0, 0.06);
+      padding: 10px;
+      border-radius: 10px;
+      overflow: auto;
+      font-size: 0.85em;
+    }
+    .msg.system {
+      align-self: center;
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      background: transparent;
+      text-align: center;
+      box-shadow: none;
+      border: none;
+    }
+    .msg.assistant.thinking {
+      align-self: flex-start;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+    }
+    .msg.assistant.thinking .thinking-dots {
+      display: inline-flex;
+      gap: 3px;
+      padding: 4px 2px;
+    }
+    .msg.assistant.thinking .thinking-dots span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.4;
+      animation: thinkingPulse 1.05s ease-in-out infinite;
+    }
+    .msg.assistant.thinking .thinking-dots span:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+    .msg.assistant.thinking .thinking-dots span:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+    @keyframes thinkingPulse {
+      0%,
+      70%,
+      100% {
+        opacity: 0.35;
+        transform: scale(0.92);
+      }
+      35% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+    .input-area {
+      flex-shrink: 0;
+      padding: 16px 20px max(16px, env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.55);
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .input-area textarea {
+      flex: 1;
+      min-height: 48px;
+      max-height: 160px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    .input-area textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .input-area textarea::placeholder {
+      color: #94a3b8;
+    }
+    button#send {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 26px;
+      min-height: 48px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: background 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.15s;
+    }
+    button#send:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.28);
+    }
+    button#send:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+    button#send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    @media (max-width: 540px) {
+      .msg {
+        max-width: 92%;
+      }
+      .input-area {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      button#send {
+        width: 100%;
+      }
+    }
+    /* Modo embed no Teams (?embed=teams): fundo transparente, sem chrome extra */
+    body.embed-teams {
+      background: transparent;
+      background-image: none;
+      font-size: 11px;
+    }
+    body.embed-teams #chatHeader {
+      display: none !important;
+    }
+    body.embed-teams .chat-container {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    body.embed-teams .messages-area {
+      background: transparent;
+    }
+    body.embed-teams .input-area {
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid var(--glass-border);
+    }
+    body.embed-teams .err-banner,
+    body.embed-teams .msg,
+    body.embed-teams .msg .md,
+    body.embed-teams .msg .md :is(p, li, td, th, h1, h2, h3, h4, code, pre, blockquote, a),
+    body.embed-teams #input,
+    body.embed-teams #send {
+      font-size: 11px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .msg {
+        animation: none;
+      }
+      #log.messages-area {
+        scroll-behavior: auto;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body id="appBody">
+  <div class="chat-container">
+    <header id="chatHeader" class="chat-nav-expand" aria-label="Links rápidos">
+      <nav>
+        <a href="/agent/configuracao">Configuração</a>
+        <a href="/admin">Console técnico</a>
+        <a href="/test">Testes API</a>
+        <a href="/ferias/">Início</a>
+        <button type="button" id="resetChat" class="nav-reset" title="Apagar histórico e iniciar conversa do zero">
+          Nova conversa
+        </button>
+      </nav>
+    </header>
+
+    <div id="authBanner" class="auth-banner auth-banner--dev" hidden role="status"></div>
+    <div class="err-in-chat">
+      <div class="err-banner" id="errBanner"></div>
+    </div>
+
+    <div class="chat-main">
+      <div id="log" class="messages-area" aria-live="polite"></div>
+      <aside id="bastidores" class="bastidores" aria-label="Bastidores do agente">
+        <header>
+          <strong>Bastidores</strong>
+          <button type="button" id="bastToggle" aria-expanded="true">Ocultar</button>
+        </header>
+        <div id="bastLog" class="bast-log"></div>
+      </aside>
+    </div>
+
+    <div class="input-area">
+      <textarea
+        id="input"
+        rows="2"
+        placeholder="Pergunte sobre férias, peça sugestão de datas ou ajuda para registrar…"
+        autocomplete="off"
+      ></textarea>
+      <button type="button" id="send">Enviar</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { marked } from 'https://cdn.jsdelivr.net/npm/marked@15.0.4/+esm';
+    import DOMPurify from 'https://cdn.jsdelivr.net/npm/dompurify@3.2.4/+esm';
+    import { refreshAuthBanner } from '/ai/authSession.mjs';
+
+    const embedTeams =
+      new URLSearchParams(window.location.search).get('embed') === 'teams';
+    if (embedTeams) {
+      document.getElementById('appBody')?.classList.add('embed-teams');
+    }
+
+    marked.setOptions({ gfm: true, breaks: true });
+
+    const log = document.getElementById('log');
+    const input = document.getElementById('input');
+    const sendBtn = document.getElementById('send');
+    const resetBtn = document.getElementById('resetChat');
+    const errBanner = document.getElementById('errBanner');
+    const bastLog = document.getElementById('bastLog');
+    const bastPanel = document.getElementById('bastidores');
+    document.getElementById('bastToggle')?.addEventListener('click', () => {
+      bastPanel?.classList.toggle('is-collapsed');
+    });
+
+    const STORAGE_KEY = 'agent_chat_messages_v2';
+    /** @type {{ role: string, content: string }[]} */
+    let messages = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) messages = JSON.parse(saved);
+    } catch { /* ignore */ }
+    function persistMessages() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(messages.slice(-80)));
+      } catch { /* ignore */ }
+    }
+
+    function clearPersistedMessages() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch { /* ignore */ }
+    }
+
+    async function fetchGreetingText() {
+      const saudeRes = await fetch('/api/agent/v1/saudacao', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: '{}',
+      });
+      const saudeData = await saudeRes.json().catch(() => ({}));
+      if (
+        saudeRes.ok &&
+        typeof saudeData.text === 'string' &&
+        saudeData.text.trim()
+      ) {
+        return saudeData.text.trim();
+      }
+      return 'Olá! Sou o assistente de férias. Em que posso ajudar?';
+    }
+
+    async function showFreshGreeting() {
+      const greeting = await fetchGreetingText();
+      messages = [{ role: 'assistant', content: greeting }];
+      appendBubble(
+        'assistant',
+        DOMPurify.sanitize(marked.parse(greeting)),
+        true
+      );
+      persistMessages();
+      return greeting;
+    }
+
+    async function resetConversation() {
+      if (
+        !confirm(
+          'Iniciar uma nova conversa? O histórico e o contexto do agente serão apagados.'
+        )
+      ) {
+        return;
+      }
+      sendBtn.disabled = true;
+      input.disabled = true;
+      if (resetBtn) resetBtn.disabled = true;
+      showErr('');
+      const removeThinking = showThinkingIndicator();
+      try {
+        const r = await fetch('/api/agent/v1/conversation/reset', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: '{}',
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          showErr(data.error || data.detail || 'Falha ao reiniciar conversa.');
+          return;
+        }
+        clearPersistedMessages();
+        messages = [];
+        log.innerHTML = '';
+        if (bastLog) bastLog.innerHTML = '';
+        await fetch('/llm/v1/ferias/contexto', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        }).catch(() => null);
+        await showFreshGreeting();
+      } catch (e) {
+        showErr(String(e.message || e));
+      } finally {
+        removeThinking();
+        sendBtn.disabled = false;
+        input.disabled = false;
+        if (resetBtn) resetBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    resetBtn?.addEventListener('click', () => {
+      resetConversation();
+    });
+
+    function logBastidor(entry) {
+      if (!bastLog) return;
+      const div = document.createElement('div');
+      div.className = 'bast-entry ' + (entry.ok === false ? 'fail' : 'ok');
+      div.innerHTML = `<strong>${entry.label || entry.event || '—'}</strong><br>${entry.detail || ''}`;
+      bastLog.appendChild(div);
+      bastLog.scrollTop = bastLog.scrollHeight;
+    }
+
+    function prefersReducedMotion() {
+      return (
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+    }
+
+    function scrollChatToBottom() {
+      const instant = prefersReducedMotion();
+      const run = () => {
+        const end = log.scrollHeight;
+        if (instant) {
+          log.scrollTop = end;
+        } else {
+          log.scrollTo({ top: end, behavior: 'smooth' });
+        }
+      };
+      requestAnimationFrame(() => {
+        requestAnimationFrame(run);
+      });
+    }
+
+    let scrollFollowTimer = 0;
+    function scheduleScrollFollow() {
+      clearTimeout(scrollFollowTimer);
+      scrollFollowTimer = setTimeout(() => scrollChatToBottom(), 48);
+    }
+
+    if (typeof MutationObserver !== 'undefined') {
+      const mo = new MutationObserver(() => scheduleScrollFollow());
+      mo.observe(log, { childList: true, subtree: true });
+    }
+
+    log.addEventListener(
+      'load',
+      (e) => {
+        if (e.target instanceof HTMLImageElement) scheduleScrollFollow();
+      },
+      true
+    );
+
+    function showErr(t) {
+      errBanner.textContent = t || '';
+      errBanner.classList.toggle('visible', !!t);
+      if (t) scrollChatToBottom();
+    }
+
+    function appendBubble(role, htmlOrText, isHtml) {
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      if (role === 'assistant' && isHtml) {
+        div.innerHTML = htmlOrText;
+      } else {
+        div.textContent = htmlOrText;
+      }
+      log.appendChild(div);
+      scrollChatToBottom();
+      if (role === 'assistant' && isHtml) {
+        [60, 200, 450].forEach((ms) => setTimeout(scrollChatToBottom, ms));
+      }
+    }
+
+    function showThinkingIndicator() {
+      const wrap = document.createElement('div');
+      wrap.className = 'msg assistant thinking';
+      wrap.setAttribute('aria-busy', 'true');
+      wrap.setAttribute('aria-live', 'polite');
+      wrap.setAttribute('aria-label', 'Assistente está elaborando a resposta');
+      const label = document.createElement('span');
+      label.textContent = 'Assistente';
+      const dots = document.createElement('span');
+      dots.className = 'thinking-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 3; i += 1) {
+        dots.appendChild(document.createElement('span'));
+      }
+      wrap.appendChild(label);
+      wrap.appendChild(dots);
+      log.appendChild(wrap);
+      scrollChatToBottom();
+      return () => {
+        wrap.remove();
+      };
+    }
+
+    async function sendUserMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      showErr('');
+      input.value = '';
+      messages.push({ role: 'user', content: text });
+      appendBubble('user', text, false);
+      sendBtn.disabled = true;
+      const removeThinking = showThinkingIndicator();
+
+      if (bastLog) bastLog.innerHTML = '';
+      logBastidor({ label: 'Turno', detail: 'Iniciando…' });
+
+      try {
+        const r = await fetch('/api/agent/v1/chat/stream', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+          body: JSON.stringify({ messages, useStoredSession: true }),
+        });
+        if (!r.ok) {
+          const data = await r.json().catch(() => ({}));
+          removeThinking();
+          messages.pop();
+          if (r.status === 401) refreshAuthBanner();
+          showErr(data.error || data.detail || 'Falha (' + r.status + ')');
+          return;
+        }
+        const reader = r.body.getReader();
+        const dec = new TextDecoder();
+        let buf = '';
+        let finalText = '';
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += dec.decode(value, { stream: true });
+          const parts = buf.split('\n\n');
+          buf = parts.pop() || '';
+          for (const chunk of parts) {
+            const line = chunk.split('\n').find((l) => l.startsWith('data: '));
+            if (!line) continue;
+            let ev;
+            try { ev = JSON.parse(line.slice(6)); } catch { continue; }
+            if (ev.event === 'tool_start') {
+              logBastidor({ label: `Tool ▶ ${ev.name}`, detail: JSON.stringify(ev.args || {}).slice(0, 120) });
+            }
+            if (ev.event === 'tool_progress') {
+              logBastidor({
+                label: `Tool ⏳ ${ev.name}`,
+                detail: `ainda processando… ${Math.round((ev.elapsedMs || 0) / 1000)}s`,
+              });
+            }
+            if (ev.event === 'tool_timeout') {
+              logBastidor({
+                label: `Tool ⌛ ${ev.name}`,
+                detail: `tempo excedido (${Math.round((ev.elapsedMs || 0) / 1000)}s) — decidindo próximo passo`,
+                ok: false,
+              });
+            }
+            if (ev.event === 'stall_detected') {
+              logBastidor({
+                label: 'Auto-correção',
+                detail: `modelo anunciou ação sem executar; forçando chamada real (tentativa ${ev.attempt})`,
+              });
+            }
+            if (ev.event === 'tool') {
+              const ok = ev.envelope?.ok;
+              logBastidor({
+                label: `Tool ${ok ? '✓' : '✗'} ${ev.name} (${ev.latencyMs || '?'}ms)`,
+                detail: (ev.envelope?.message || ev.envelope?.status || '').slice(0, 200),
+                ok,
+              });
+            }
+            if (ev.event === 'final' && ev.text) finalText = ev.text;
+            if (ev.event === 'error') showErr(ev.error || 'Erro no stream');
+          }
+        }
+        removeThinking();
+        const reply = finalText || '';
+        if (!reply.trim()) {
+          messages.pop();
+          showErr('Resposta vazia do agente.');
+          return;
+        }
+        messages.push({ role: 'assistant', content: reply });
+        persistMessages();
+        appendBubble('assistant', DOMPurify.sanitize(marked.parse(reply)), true);
+      } catch (e) {
+        removeThinking();
+        messages.pop();
+        showErr(String(e.message || e));
+      } finally {
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    }
+
+    sendBtn.addEventListener('click', sendUserMessage);
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendUserMessage();
+      }
+    });
+
+    (async function initGreeting() {
+      await refreshAuthBanner();
+      sendBtn.disabled = true;
+      input.disabled = true;
+      const removeThinking = showThinkingIndicator();
+      try {
+        await fetch('/llm/v1/ferias/contexto', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        }).catch(() => null);
+        removeThinking();
+        if (!messages.length) {
+          await showFreshGreeting();
+        } else {
+          log.innerHTML = '';
+          for (const m of messages) {
+            if (m.role === 'assistant') {
+              appendBubble('assistant', DOMPurify.sanitize(marked.parse(m.content)), true);
+            } else if (m.role === 'user') {
+              appendBubble('user', m.content, false);
+            }
+          }
+        }
+      } catch (e) {
+        removeThinking();
+        const fallback = 'Olá! Sou o assistente de férias. Em que posso ajudar?';
+        messages = [{ role: 'assistant', content: fallback }];
+        appendBubble(
+          'assistant',
+          DOMPurify.sanitize(marked.parse(fallback)),
+          true
+        );
+        showErr(String(e.message || e));
+      } finally {
+        sendBtn.disabled = false;
+        input.disabled = false;
+        input.focus();
+      }
+    })();
+  </script>
+</body>
+</html>

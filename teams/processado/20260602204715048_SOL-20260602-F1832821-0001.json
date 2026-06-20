@@ -1,0 +1,10 @@
+{
+  "id_solicitacao":"SOL-20260602-F1832821-0001",
+  "status":"pendente",
+  "nome_funcionario": "Carlao",
+  "email_funcionario": "carloshps@bb.com.br",
+  "tipo":"aprovacao",
+  "mensagem": "Olá Diego, gostaria de solicitar a autorização para o meu período de férias de 08/08/2026 a 15/08/2026. Obrigado.",
+  "aprovador":"diego.portilho@bb.com.br",
+  "nome_aprovador":"Diego Portilho"
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Configuração do agente — férias</title>
+  <style>
+    :root {
+      --bg: #f0f4f8;
+      --card: #fff;
+      --border: #d0d8e0;
+      --text: #1a2332;
+      --muted: #5a6b7d;
+      --accent: #005baa;
+      --accent-h: #004a94;
+      --ok: #1b5e20;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 48px; }
+    h1 { font-size: 1.2rem; margin: 0 0 8px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 0 0 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 0.95rem; margin: 0 0 10px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+    textarea.tall { min-height: 140px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .row { margin-bottom: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    button:hover:not(:disabled) { background: var(--accent-h); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button.secondary { background: #444; }
+    a.nav { color: var(--accent); font-size: 0.92rem; }
+    .status { font-size: 0.9rem; margin-top: 10px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: #b71c1c; }
+    .user-line { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .user-line strong { color: var(--text); }
+    select#geminiModel {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      background: var(--card);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="user-line"><strong>__USER_NOME__</strong> · __USER_MATRICULA__</p>
+    <h1>Configuração do agente</h1>
+    <p class="sub">
+      Estas instruções são enviadas ao modelo junto com trechos das bases em Markdown (arquivos configurados abaixo).
+      O modelo Gemini escolhido abaixo vale para o chat e para a saudação inicial. Guarde após editar.
+    </p>
+
+    <div class="card">
+      <h2>Modelo Gemini (LLM)</h2>
+      <div class="row">
+        <label for="geminiModel">geminiModel</label>
+        <select id="geminiModel" autocomplete="off">
+          <option value="gemini-3.5-pro">gemini-3.5-pro</option>
+          <option value="gemini-3.5-flash">gemini-3.5-flash</option>
+          <option value="gemini-3.1-pro-preview">gemini-3.1-pro-preview</option>
+          <option value="gemini-3.1-flash-preview">gemini-3.1-flash-preview</option>
+          <option value="gemini-3.1-flash-lite-preview">gemini-3.1-flash-lite-preview</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+          <option value="gemini-2.0-pro-exp">gemini-2.0-pro-exp</option>
+          <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          <option value="gemini-2.0-flash-exp">gemini-2.0-flash-exp</option>
+        </select>
+        <p class="sub" style="margin:10px 0 0;font-size:0.85rem;">
+          Prioridade no servidor: esta configuração salva, depois <code>GEMINI_MODEL</code> no <code>.env</code> (se for um dos ids acima), senão o padrão é pro.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Personalidade, finalidade e escopo</h2>
+      <div class="row">
+        <label for="personalityScope">personalityScope</label>
+        <textarea id="personalityScope" class="tall" autocomplete="off"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Instruções sobre APIs (ferramentas)</h2>
+      <div class="row">
+        <label for="apiInstructions">apiInstructions</label>
+        <textarea id="apiInstructions" class="tall" autocomplete="off"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Uso das bases de conhecimento (CLT, IN/BB, contexto)</h2>
+      <div class="row">
+        <label for="knowledgeUsage">knowledgeUsage</label>
+        <textarea id="knowledgeUsage" class="tall" autocomplete="off"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Markdown na interface</h2>
+      <div class="row">
+        <label for="markdownInstructions">markdownInstructions</label>
+        <textarea id="markdownInstructions" autocomplete="off"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Caminhos dos arquivos Markdown (relativos à pasta do projeto)</h2>
+      <div class="row">
+        <label for="cltMarkdownPath">cltMarkdownPath</label>
+        <input id="cltMarkdownPath" type="text" autocomplete="off" />
+      </div>
+      <div class="row">
+        <label for="inBbMarkdownPath">inBbMarkdownPath</label>
+        <input id="inBbMarkdownPath" type="text" autocomplete="off" />
+      </div>
+      <p class="sub" style="margin:0;font-size:0.85rem;">Padrão: <code>knowledge/clt.md</code> e <code>knowledge/in-normas-bb.md</code></p>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="btnSave">Salvar</button>
+      <button type="button" class="secondary" id="btnReload">Recarregar do servidor</button>
+      <a class="nav" href="/agent">← Voltar ao chat</a>
+    </div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <script>
+    const fields = [
+      'geminiModel',
+      'personalityScope',
+      'apiInstructions',
+      'knowledgeUsage',
+      'markdownInstructions',
+      'cltMarkdownPath',
+      'inBbMarkdownPath',
+    ];
+
+    async function loadConfig() {
+      const st = document.getElementById('status');
+      st.textContent = 'Carregando…';
+      st.className = 'status';
+      try {
+        const r = await fetch('/api/agent/v1/config', {
+          credentials: 'same-origin',
+          headers: { Accept: 'application/json' },
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || 'Falha');
+        for (const k of fields) {
+          const el = document.getElementById(k);
+          if (!el) continue;
+          const v = data[k] != null ? data[k] : '';
+          if (el.tagName === 'SELECT') {
+            el.value = v;
+            if (![...el.options].some((o) => o.value === el.value)) {
+              el.value = 'gemini-3.1-pro-preview';
+            }
+          } else {
+            el.value = v;
+          }
+        }
+        st.textContent = 'Carregado.';
+        st.className = 'status ok';
+      } catch (e) {
+        st.textContent = String(e.message || e);
+        st.className = 'status err';
+      }
+    }
+
+    async function saveConfig() {
+      const st = document.getElementById('status');
+      st.textContent = 'Salvando…';
+      st.className = 'status';
+      const body = {};
+      for (const k of fields) {
+        const el = document.getElementById(k);
+        if (el) body[k] = el.value;
+      }
+      try {
+        const r = await fetch('/api/agent/v1/config', {
+          method: 'PUT',
+          credentials: 'same-origin',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(body),
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || data.detail || 'Falha');
+        st.textContent = 'Configuração salva em data/agent-config.json no servidor.';
+        st.className = 'status ok';
+      } catch (e) {
+        st.textContent = String(e.message || e);
+        st.className = 'status err';
+      }
+    }
+
+    document.getElementById('btnSave').addEventListener('click', saveConfig);
+    document.getElementById('btnReload').addEventListener('click', loadConfig);
+    loadConfig();
+  </script>
+</body>
+</html>

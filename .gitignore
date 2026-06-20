@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+scripts/graph-access-test/.env
+*.log
+.DS_Store
+data/agent-config.json
+data/sessions/
+.test_session.json
+test/test_protocolo_results.json
+.dev-certs/
+

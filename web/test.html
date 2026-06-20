@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Testes — Gateway Férias</title>
+  <style>
+    :root { --bg: #f6f7f9; --card: #fff; --border: #e0e0e0; --text: #1a1a1a; --muted: #5c5c5c; --btn: #005baa; --btn-h: #004b8e; --err: #b71c1c; --ok: #1b5e20; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 0.95rem; margin: 0 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 1rem; margin: 0 0 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+    label { font-size: 0.85rem; font-weight: 600; }
+    input[type="text"] { flex: 1; min-width: 200px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; }
+    button { padding: 10px 16px; border: none; border-radius: 8px; background: var(--btn); color: #fff; font-size: 0.9rem; cursor: pointer; }
+    button:hover { background: var(--btn-h); }
+    button.secondary { background: #444; }
+    button.secondary:hover { background: #222; }
+    a.link { color: var(--btn); }
+    pre { margin: 0; padding: 12px; background: #f0f2f5; border-radius: 8px; overflow: auto; font-size: 0.8rem; max-height: 420px; white-space: pre-wrap; word-break: break-word; }
+    .status { font-size: 0.9rem; margin-top: 10px; }
+    .status.err { color: var(--err); }
+    .status.ok { color: var(--ok); }
+    .user-banner {
+      background: #e8f4fc;
+      border: 1px solid #b3d9f0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .user-banner strong { color: var(--btn); }
+    .user-banner dl { margin: 8px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; }
+    .user-banner dt { font-weight: 600; color: var(--muted); }
+    .user-banner dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="user-banner">
+      <strong>Sessão ativa</strong>
+      <dl>
+        <dt>Nome</dt>
+        <dd>__USER_NOME__</dd>
+        <dt>Matrícula</dt>
+        <dd>__USER_MATRICULA__</dd>
+      </dl>
+    </div>
+
+    <h1>Painel de testes (local)</h1>
+    <p class="muted">Você já está autenticado neste host. As chamadas abaixo usam os mesmos cookies no navegador. Opcionalmente informe o Bearer se a plataforma exigir JWT.</p>
+
+    <div class="card">
+      <h2>Navegação</h2>
+      <div class="row">
+        <a class="link" href="/ferias/">Página /ferias/ (mesma sessão)</a>
+      </div>
+      <p class="muted" style="margin:0;font-size:0.85rem;">Opcional: cole o header <code>Authorization: Bearer …</code> se a plataforma exigir JWT além dos cookies.</p>
+      <div class="row" style="margin-top:12px;">
+        <label for="bearer">Bearer (opcional)</label>
+        <input id="bearer" type="text" placeholder="eyJhbGciOi..." autocomplete="off" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>GET — Contexto de férias (consultas BB + equipe)</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:0.9rem;"><code>GET /llm/v1/ferias/contexto</code> — agrega APIs BB, pendências e planejamento de ausências da equipe (DB2 Atendimento). Falhas por etapa não cancelam as demais.</p>
+      <div class="row">
+        <button type="button" id="btnContexto">Carregar contexto</button>
+      </div>
+      <div id="ctxStatus" class="status"></div>
+      <pre id="ctxOut" style="margin-top:12px;display:none;"></pre>
+    </div>
+
+    <div class="card">
+      <h2>GET — Planejamento de ausências da equipe (DB2 Atendimento)</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:0.9rem;"><code>GET /llm/v1/ferias/equipe-planejamento</code> — repassa cookies ao <code>atendimento.intranet.bb.com.br/php/db2/index.php</code> com <code>ANO</code>, <code>UOR_EQUIPE</code> (codUor do planejamento BB se não informar <code>uor</code>) e <code>MATRICULA</code> (SSO). Pode levar ~15–30&nbsp;s.</p>
+      <div class="row">
+        <button type="button" id="btnEquipe">Consultar equipe (ano atual)</button>
+      </div>
+      <div id="eqStatus" class="status"></div>
+      <pre id="eqOut" style="margin-top:12px;display:none;"></pre>
+    </div>
+
+    <div class="card">
+      <h2>POST — Validar planejamento (BB)</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:0.9rem;"><code>POST /llm/v1/ferias/validar</code> — <code>calculaDifDatas</code> + <code>validarPlanejamento</code>.</p>
+      <div class="row">
+        <button type="button" id="btnValidar">Validar período de exemplo</button>
+      </div>
+      <div id="valStatus" class="status"></div>
+      <pre id="valOut" style="margin-top:12px;display:none;"></pre>
+    </div>
+
+    <div class="card">
+      <h2>POST — Excluir planejamento de férias (não despachado)</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:0.9rem;"><code>POST /llm/v1/ferias/excluir-planejamento</code> — consulta o planejamento na BB e exclui se estiver em estado <strong>Planejado</strong>. Matrícula vem do SSO. Informe o número sequencial (NR nas pendências).</p>
+      <div class="row">
+        <label for="excluirSeq">numeroSequencialPlanejamentoFuncionario</label>
+        <input id="excluirSeq" type="text" inputmode="numeric" placeholder="ex.: 39" autocomplete="off" />
+      </div>
+      <div class="row">
+        <button type="button" class="secondary" id="btnExcluir">Testar exclusão</button>
+      </div>
+      <div id="excluirStatus" class="status"></div>
+      <pre id="excluirOut" style="margin-top:12px;display:none;"></pre>
+    </div>
+
+    <div class="card">
+      <h2>POST — Registrar férias</h2>
+      <p class="muted" style="margin:0 0 12px;font-size:0.9rem;"><code>POST /llm/v1/ferias/registrar</code> — depende de <code>FERIAS_REGISTRO_MODO</code> (<code>off</code> = 503, <code>mock</code> = simulado, <code>real</code> = plataforma).</p>
+      <div class="row">
+        <button type="button" class="secondary" id="btnRegistrar">Testar POST registrar</button>
+      </div>
+      <div id="regStatus" class="status"></div>
+      <pre id="regOut" style="margin-top:12px;display:none;"></pre>
+    </div>
+  </div>
+
+  <script>
+    function headersBase() {
+      const h = { 'Accept': 'application/json' };
+      const t = document.getElementById('bearer').value.trim();
+      if (t) h['Authorization'] = t.startsWith('Bearer ') ? t : 'Bearer ' + t;
+      return h;
+    }
+
+    document.getElementById('btnContexto').addEventListener('click', async () => {
+      const statusEl = document.getElementById('ctxStatus');
+      const out = document.getElementById('ctxOut');
+      statusEl.textContent = 'Carregando…';
+      statusEl.className = 'status';
+      out.style.display = 'none';
+      try {
+        const r = await fetch('/llm/v1/ferias/contexto', {
+          method: 'GET',
+          credentials: 'same-origin',
+          headers: headersBase(),
+        });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = text; }
+        out.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        out.style.display = 'block';
+        statusEl.className = 'status ' + (r.ok ? 'ok' : 'err');
+        statusEl.textContent = 'HTTP ' + r.status + (r.ok ? ' — ok' : ' — ver corpo');
+      } catch (e) {
+        statusEl.className = 'status err';
+        statusEl.textContent = String(e.message || e);
+        out.textContent = '';
+        out.style.display = 'none';
+      }
+    });
+
+    document.getElementById('btnEquipe').addEventListener('click', async () => {
+      const statusEl = document.getElementById('eqStatus');
+      const out = document.getElementById('eqOut');
+      const ano = new Date().getFullYear();
+      statusEl.textContent = 'Consultando (pode levar ~30s)…';
+      statusEl.className = 'status';
+      out.style.display = 'none';
+      try {
+        const r = await fetch(
+          '/llm/v1/ferias/equipe-planejamento?ano=' + encodeURIComponent(ano),
+          {
+            method: 'GET',
+            credentials: 'same-origin',
+            headers: headersBase(),
+          }
+        );
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = text; }
+        out.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        out.style.display = 'block';
+        statusEl.className = 'status ' + (r.ok ? 'ok' : 'err');
+        statusEl.textContent = 'HTTP ' + r.status + (r.ok ? ' — ver ok e data.atendimento' : '');
+      } catch (e) {
+        statusEl.className = 'status err';
+        statusEl.textContent = String(e.message || e);
+        out.textContent = '';
+        out.style.display = 'none';
+      }
+    });
+
+    document.getElementById('btnValidar').addEventListener('click', async () => {
+      const statusEl = document.getElementById('valStatus');
+      const out = document.getElementById('valOut');
+      statusEl.textContent = 'Enviando…';
+      statusEl.className = 'status';
+      out.style.display = 'none';
+      try {
+        const h = headersBase();
+        h['Content-Type'] = 'application/json';
+        const r = await fetch('/llm/v1/ferias/validar', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: h,
+          body: JSON.stringify({
+            dataInicio: '20/07/2026',
+            dataFim: '31/07/2026',
+            anoPeriodoAquisitivo: 2024,
+            conversaoEmEspecieDias: 0,
+            adiantarDecimoTerceiro: false,
+            adiantarSalario: false,
+          }),
+        });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = text; }
+        out.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        out.style.display = 'block';
+        statusEl.className = 'status ' + (r.ok ? 'ok' : 'err');
+        statusEl.textContent = 'HTTP ' + r.status;
+      } catch (e) {
+        statusEl.className = 'status err';
+        statusEl.textContent = String(e.message || e);
+      }
+    });
+
+    document.getElementById('btnExcluir').addEventListener('click', async () => {
+      const statusEl = document.getElementById('excluirStatus');
+      const out = document.getElementById('excluirOut');
+      const raw = document.getElementById('excluirSeq').value.trim();
+      const seq = parseInt(raw, 10);
+      if (!raw || !Number.isFinite(seq)) {
+        statusEl.className = 'status err';
+        statusEl.textContent = 'Informe um número sequencial válido (inteiro).';
+        out.style.display = 'none';
+        return;
+      }
+      statusEl.textContent = 'Enviando…';
+      statusEl.className = 'status';
+      out.style.display = 'none';
+      try {
+        const h = headersBase();
+        h['Content-Type'] = 'application/json';
+        const r = await fetch('/llm/v1/ferias/excluir-planejamento', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: h,
+          body: JSON.stringify({
+            numeroSequencialPlanejamentoFuncionario: seq,
+          }),
+        });
+        const text = await r.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch {
+          data = text;
+        }
+        out.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        out.style.display = 'block';
+        const okBody = data && typeof data === 'object' && data.ok === true;
+        statusEl.className = 'status ' + (r.ok && okBody ? 'ok' : 'err');
+        statusEl.textContent =
+          'HTTP ' + r.status + (okBody ? ' — planejamento excluído (ok)' : ' — ver corpo (ok=false ou regra de negócio)');
+      } catch (e) {
+        statusEl.className = 'status err';
+        statusEl.textContent = String(e.message || e);
+        out.textContent = '';
+        out.style.display = 'none';
+      }
+    });
+
+    document.getElementById('btnRegistrar').addEventListener('click', async () => {
+      const statusEl = document.getElementById('regStatus');
+      const out = document.getElementById('regOut');
+      statusEl.textContent = 'Enviando…';
+      statusEl.className = 'status';
+      out.style.display = 'none';
+      try {
+        const h = headersBase();
+        h['Content-Type'] = 'application/json';
+        const r = await fetch('/llm/v1/ferias/registrar', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: h,
+          body: JSON.stringify({
+            dataInicio: '20/07/2026',
+            dataFim: '31/07/2026',
+            anoPeriodoAquisitivo: 2024,
+            conversaoEmEspecieDias: 0,
+            adiantarDecimoTerceiro: false,
+            adiantarSalario: false,
+          }),
+        });
+        const text = await r.text();
+        let data;
+        try { data = JSON.parse(text); } catch { data = text; }
+        out.textContent = typeof data === 'string' ? data : JSON.stringify(data, null, 2);
+        out.style.display = 'block';
+        const expectOff = r.status === 503;
+        statusEl.className = 'status ' + (r.ok || expectOff ? 'ok' : 'err');
+        statusEl.textContent = 'HTTP ' + r.status + (expectOff ? ' — modo off (esperado se FERIAS_REGISTRO_MODO=off)' : '');
+      } catch (e) {
+        statusEl.className = 'status err';
+        statusEl.textContent = String(e.message || e);
+      }
+    });
+  </script>
+</body>
+</html>

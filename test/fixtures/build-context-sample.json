@@ -1,0 +1,146 @@
+{
+  "ok": true,
+  "errors": [],
+  "data": {
+    "sso": {
+      "nome": "Usuário Fixture",
+      "matriculaNumerica": "2419627",
+      "chaveFuncionario": "2419627",
+      "uid": "fixture"
+    },
+    "buscarFuncionario": {
+      "data": {
+        "nome": "Usuário Fixture Silva",
+        "matricula": "2419627",
+        "cpf": "99999999999",
+        "nomeCargo": "GER GERAL UA",
+        "nomeSituacaoFuncional": "FORCA DE TRABALHO REAL",
+        "dependenciaLocalizacao": "GEPES ATENDIMENTO DF",
+        "codDependenciaLocalizacao": 8910,
+        "codUor": 531365,
+        "uf": "DF"
+      }
+    },
+    "consultarAusenciasSaldosFuncionario": {
+      "data": {
+        "quantidadeSaldoTotalFerias": 30,
+        "quantidadeDiaFeriasPlanejado": 0,
+        "quantidadeSaldoTotalAbono": 5,
+        "quantidadeAbonoAtual": 5,
+        "quantidadeSaldoTotalFolga": 2,
+        "quantidadeFolgaComum": 2,
+        "quantidadeSaldoTotalLicencaPremio": 0
+      }
+    },
+    "recuperaPeriodoAquisicaoFerias": {
+      "data": {
+        "listaOcorrencia": [
+          {
+            "anoInicioAquisicao": 2024,
+            "anoFimAquisicao": 2025,
+            "dataAquisicaoFerias": "17.10.2025",
+            "dataLimiteFerias": "16.10.2026",
+            "quantidadeDiaAquisicaoFerias": 30,
+            "quantidadeSaldoDiaFerias": 30,
+            "quantidadeSaldoConversaoEspecie": 10,
+            "_direitoAquisitivoAdquirido": true
+          },
+          {
+            "anoInicioAquisicao": 2025,
+            "anoFimAquisicao": 2026,
+            "dataAquisicaoFerias": "17.10.2026",
+            "dataLimiteFerias": "16.10.2027",
+            "quantidadeDiaAquisicaoFerias": 30,
+            "quantidadeSaldoDiaFerias": 0,
+            "quantidadeSaldoConversaoEspecie": 10,
+            "_direitoAquisitivoAdquirido": false
+          }
+        ]
+      }
+    },
+    "listarAusenciasFuncionarioEmPeriodo": [
+      {
+        "ano": 2026,
+        "mes": 7,
+        "ok": true,
+        "body": [
+          {
+            "numeroSequencial": 0,
+            "dataInicio": "",
+            "dataFim": "",
+            "quantidadeDias": 0,
+            "codigoSituacao": 0,
+            "nomeSituacao": ""
+          },
+          {
+            "numeroSequencial": 39,
+            "dataInicio": "20/07/2026",
+            "dataFim": "31/07/2026",
+            "quantidadeDias": 12,
+            "codigoSituacao": 100,
+            "nomeSituacao": "FERIAS",
+            "codigoEstadoPlanejamento": 1,
+            "indicadorDespachoEfetivado": false
+          }
+        ]
+      }
+    ],
+    "listarPendenciasAvisoFeriasFuncionario": {
+      "data": {
+        "quantidadeTotal": 1,
+        "listaAutorizacaoPendente": [
+          {
+            "numeroSequencialPlanejamentoAutorizacao": 39,
+            "codigoEstadoFuncional": 100,
+            "nomeEstadoFuncional": "FERIAS",
+            "dataInicioAusencia": "20.07.2026",
+            "dataFimAusencia": "31.07.2026",
+            "dataLimiteAutorizacao": "20.06.2026"
+          }
+        ]
+      }
+    },
+    "listarFeriadosEmPeriodoUnidadeOrganizacional": {
+      "data": {
+        "listaFeriado": [{ "dataFeriado": "21.04.2026" }]
+      }
+    },
+    "recuperarInformacoesPlanejamentoAusencia": {
+      "data": {
+        "textoPeriodoFatal": "Per. Fatal: 17.09.2026 a 16.10.2026",
+        "dataInicial": "14.04.2026",
+        "dataFinal": "13.05.2026",
+        "listaFuncionario": [
+          {
+            "matriculaFuncionario": "1000001",
+            "nomeFuncionario": "Colega Teste",
+            "textoFotoParticipante": "BASE64_OMITIDO",
+            "listaAusencias": []
+          }
+        ]
+      }
+    },
+    "tiposPlanejamentoAusenciaRegistravel": {
+      "listaTabelaOcorrenciaResposta": [
+        {
+          "codigoTipoEstadoFuncionalResposta": 415,
+          "nomeTipoEstadoFuncionalResposta": "FERIAS",
+          "indicadorExigenciaDespachoResposta": "N",
+          "textoMensagemRecursoHumanoResposta": "As férias dependem de autorização do administrador."
+        },
+        {
+          "codigoTipoEstadoFuncionalResposta": 420,
+          "nomeTipoEstadoFuncionalResposta": "FOLGA",
+          "indicadorExigenciaDespachoResposta": "N",
+          "textoMensagemRecursoHumanoResposta": "Autorização da administração."
+        }
+      ]
+    },
+    "_planejamentoMeta": {
+      "codUor": 531365,
+      "dataInicial": "14.04.2026",
+      "dataFinal": "13.05.2026",
+      "raw": {}
+    }
+  }
+}

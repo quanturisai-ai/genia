@@ -1,0 +1,65 @@
+/* Banco do Brasil — Textos (corpo) e Títulos (destaques) — slide Plata.IA */
+
+@font-face {
+  font-family: 'BB Textos';
+  src: url('/ai/fonts/BANCODOBRASILTEXTOS-LIGHT.TTF') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Textos';
+  src: url('/ai/fonts/BANCODOBRASILTEXTOS-REGULAR.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Textos';
+  src: url('/ai/fonts/BANCODOBRASILTEXTOS-MEDIUM.TTF') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Textos';
+  src: url('/ai/fonts/BANCODOBRASILTEXTOS-BOLD.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Titulos';
+  src: url('/ai/fonts/BANCODOBRASILTITULOS-REGULAR.TTF') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Titulos';
+  src: url('/ai/fonts/BANCODOBRASILTITULOS-MEDIUM.TTF') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Titulos';
+  src: url('/ai/fonts/BANCODOBRASILTITULOS-BOLD.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BB Titulos';
+  src: url('/ai/fonts/BANCODOBRASILTITULOS-XBOLD.TTF') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}

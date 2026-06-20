@@ -1,0 +1,22 @@
+name: Build and Run Podman Container
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Code (Offline)
+        run: |
+          git init
+          git remote add origin http://x-access-token:${{ secrets.GITHUB_TOKEN }}@pxl0hsp0h001:3000/f2419627/genia.git || git remote set-url origin http://x-access-token:${{ secrets.GITHUB_TOKEN }}@pxl0hsp0h001:3000/f2419627/genia.git
+          git fetch --depth=1 origin ${{ github.sha }}
+          git checkout -f FETCH_HEAD
+
+      - name: Run Deploy Script
+        run: |
+          chmod +x deploy.sh
+          ./deploy.sh

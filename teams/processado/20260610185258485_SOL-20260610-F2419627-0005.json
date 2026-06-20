@@ -1,0 +1,13 @@
+{
+  "id_solicitacao": "SOL-20260610-F2419627-0005",
+  "tipo": "aprovacao",
+  "assunto": "Ferias",
+  "matricula_funcionario": "F2419627",
+  "nome_funcionario": "Diego Portilho",
+  "email_funcionario": "diego.portilho@bb.com.br",
+  "aprovador_email": "marcela_fagundes@bb.com.br",
+  "aprovador_nome": "Marcela Fagundes",
+  "mensagem": "Oi, Marcela! Passando para te desejar um dia lindo e pedir, por favorzinho, se você poderia aprovar minhas férias e folgas no sistema. Sua ajuda faz toda a diferença para mim! 💖",
+  "status": "pendente",
+  "created_at": "2026-06-10T18:11:15.198Z"
+}

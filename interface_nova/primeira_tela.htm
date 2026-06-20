@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="primeira_tela_arquivos/styles-qFCKpA9J.css" data-precedence="default"><title>Plata.IA · Omnichannel AI Demo</title><meta name="author" content="Lovable"><meta property="og:title" content="Lovable App"><meta property="og:description" content="OmniChat Demo showcases an AI-powered chat experience across web, Microsoft Teams, and WhatsApp interfaces."><meta property="og:type" content="website"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@Lovable"><meta name="twitter:title" content="Lovable App"><meta name="twitter:description" content="OmniChat Demo showcases an AI-powered chat experience across web, Microsoft Teams, and WhatsApp interfaces."><meta property="og:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/84c4a5a4-dbba-4f68-8244-81eeec110eae/id-preview-63e4cfd2--2f4d4acb-168e-47df-8e0c-ebc95f237733.lovable.app-1780449478097.png"><meta name="twitter:image" content="https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/84c4a5a4-dbba-4f68-8244-81eeec110eae/id-preview-63e4cfd2--2f4d4acb-168e-47df-8e0c-ebc95f237733.lovable.app-1780449478097.png"><meta name="description" content="Demonstração de IA conversacional em Web, Microsoft Teams e WhatsApp com observabilidade em tempo real."><link rel="modulepreload" href="https://preview--synapse-chat-demo.lovable.app/assets/index-BRcRSOhD.js"><link rel="modulepreload" href="https://preview--synapse-chat-demo.lovable.app/assets/index-k7LSh-4T.js">
+<style>
+	@font-face {
+		font-family: 'CameraPlainVariable';
+		src: url('https://cdn.gpteng.co/mcp-widgets/v1/fonts/CameraPlainVariable.woff2') format('woff2');
+		font-weight: 100 900;
+		font-style: normal;
+		font-display: swap;
+	}
+
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg);
+		color: var(--badge-text);
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow);
+		font-size: 12px;
+		font-family: CameraPlainVariable, "CameraPlainVariable Fallback", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: center;
+		gap: var(--badge-gap);
+		padding: 0 var(--badge-padding);
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+</head><body><!--$--><div class="relative min-h-screen w-full bg-white flex"><div class="flex-1 min-w-0 flex flex-col relative"><header class="flex items-center justify-between px-6 py-4 border-b" style="border-color:var(--border)"><div class="flex items-center gap-3"><div class="h-9 w-9 rounded-xl flex items-center justify-center" style="background:var(--plata-navy)"><span class="font-black text-sm" style="color:var(--plata-yellow)">P</span></div><div><h1 class="text-sm font-semibold tracking-tight" style="color:var(--plata-text)">Plata.IA · Omnichannel</h1><p class="text-[11px]" style="color:var(--plata-muted)">Mesma IA. Mesma conversa. Qualquer canal.</p></div></div><div class="flex items-center gap-2"><button class="relative h-10 w-10 rounded-xl border bg-white hover:bg-slate-50 transition flex items-center justify-center" style="border-color:var(--border);color:var(--plata-navy)" title="Observabilidade"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-activity h-4 w-4"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg><span class="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse"></span></button><a href="https://preview--synapse-chat-demo.lovable.app/settings" target="_blank" rel="noopener noreferrer" class="h-10 w-10 rounded-xl border bg-white hover:bg-slate-50 transition flex items-center justify-center" style="border-color:var(--border);color:var(--plata-navy)" title="Configurações (abre em nova aba)"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings h-4 w-4"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div></header><main class="relative flex-1 w-full flex items-center justify-center px-4 sm:px-16 py-8 overflow-hidden"><button class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 h-12 w-12 sm:h-14 sm:w-14 rounded-full border bg-white hover:bg-slate-50 transition flex items-center justify-center shadow-sm" style="border-color:var(--border);color:var(--plata-navy)" aria-label="Canal anterior"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left h-5 w-5"><path d="m15 18-6-6 6-6"></path></svg></button><button class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 h-12 w-12 sm:h-14 sm:w-14 rounded-full border bg-white hover:bg-slate-50 transition flex items-center justify-center shadow-sm" style="border-color:var(--border);color:var(--plata-navy)" aria-label="Próximo canal"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-5 w-5"><path d="m9 18 6-6-6-6"></path></svg></button><div class="relative h-full w-full max-w-6xl flex items-center justify-center"><div class="h-full w-full flex items-center justify-center" style="opacity: 1; transform: none;"><div class="relative h-full w-full max-w-[1100px] mx-auto flex items-center justify-center"><div class="relative w-full h-[calc(100vh-180px)] max-h-[820px] rounded-2xl overflow-hidden flex flex-col bg-white" style="box-shadow: rgba(0, 62, 92, 0.25) 0px 30px 80px -30px, rgba(0, 62, 92, 0.08) 0px 0px 0px 1px;"><div class="flex items-center justify-between px-5 h-14 shrink-0" style="background: var(--plata-navy);"><h1 class="text-[19px] font-extrabold tracking-tight" style="color: var(--plata-yellow); font-family: &quot;Inter&quot;, system-ui;">Plata.IA</h1><div class="flex items-center gap-1" style="color: var(--plata-yellow);"><button class="h-9 w-9 rounded-md hover:bg-white/10 flex items-center justify-center" title="Nova conversa"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square-plus h-[18px] w-[18px]"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M12 7v6"></path><path d="M9 10h6"></path></svg></button><button class="h-9 w-9 rounded-md hover:bg-white/10 flex items-center justify-center" title="Histórico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-history h-[18px] w-[18px]"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg></button><button class="h-9 w-9 rounded-md hover:bg-white/10 flex items-center justify-center" title="Mais opções"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis-vertical h-[18px] w-[18px]"><circle cx="12" cy="12" r="1"></circle><circle cx="12" cy="5" r="1"></circle><circle cx="12" cy="19" r="1"></circle></svg></button><button class="h-9 w-9 rounded-md hover:bg-white/10 flex items-center justify-center" title="Minimizar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-[18px] w-[18px]"><path d="m6 9 6 6 6-6"></path></svg></button><button class="h-9 w-9 rounded-md hover:bg-white/10 flex items-center justify-center" title="Fechar"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-[18px] w-[18px]"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div></div><div class="flex items-center justify-center gap-2 pt-5 pb-3"><div class="flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[13px] font-medium border" style="background: var(--plata-pill-bg); color: var(--plata-pill-text); border-color: rgb(207, 226, 236);">Assistente IN.GPT 2.0</div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down h-4 w-4" style="color: var(--plata-navy);"><path d="m6 9 6 6 6-6"></path></svg></div><div class="flex-1 overflow-y-auto scrollbar-thin px-8 py-4"><div class="max-w-3xl mx-auto"><h2 class="text-[22px] font-bold mb-1" style="color: var(--plata-text);">Boas-vindas à IA da Plataforma BB</h2><p class="text-[15px] mb-6" style="color: var(--plata-muted);">Como posso te ajudar hoje?</p><div class="space-y-3"><div class="flex justify-end" style="opacity: 1; transform: none;"><div class="max-w-[78%] px-4 py-2.5 text-[14px] leading-relaxed rounded-2xl rounded-br-sm" style="background: var(--plata-navy); color: rgb(255, 255, 255);">Oi! Preciso de um resumo dos pedidos do cliente Acme Corp dos últimos 30 dias.<div class="text-[10px] mt-1 text-white/60">09:41</div></div></div><div class="flex justify-start" style="opacity: 1; transform: none;"><div class="max-w-[78%] px-4 py-2.5 text-[14px] leading-relaxed rounded-2xl rounded-bl-sm" style="background: rgb(243, 245, 247); color: var(--plata-text);">Claro! Consultando os pedidos da Acme Corp agora. Um instante…<div class="text-[10px] mt-1 " style="color: var(--plata-muted);">09:41</div></div></div><div class="flex justify-start" style="opacity: 1; transform: none;"><div class="max-w-[78%] px-4 py-2.5 text-[14px] leading-relaxed rounded-2xl rounded-bl-sm" style="background: rgb(243, 245, 247); color: var(--plata-text);">Encontrei
+ 12 pedidos no período, totalizando R$ 184.320,00. O ticket médio foi R$
+ 15.360,00 e o produto mais vendido foi a Licença Enterprise (5 
+unidades). Quer que eu gere um relatório em PDF?<div class="text-[10px] mt-1 " style="color: var(--plata-muted);">09:41</div></div></div><div class="flex justify-end" style="opacity: 1; transform: none;"><div class="max-w-[78%] px-4 py-2.5 text-[14px] leading-relaxed rounded-2xl rounded-br-sm" style="background: var(--plata-navy); color: rgb(255, 255, 255);">Gera o PDF e me manda por e-mail, por favor.<div class="text-[10px] mt-1 text-white/60">09:42</div></div></div><div class="flex justify-start" style="opacity: 1; transform: none;"><div class="max-w-[78%] px-4 py-2.5 text-[14px] leading-relaxed rounded-2xl rounded-bl-sm" style="background: rgb(243, 245, 247); color: var(--plata-text);">Feito ✅ Relatório enviado para contato@acme.com com cópia para você. Mais alguma coisa?<div class="text-[10px] mt-1 " style="color: var(--plata-muted);">09:42</div></div></div></div></div></div><div class="px-6 pb-5 pt-2"><div class="flex items-center gap-2 rounded-md px-4 py-3" style="background: var(--plata-input-bg);"><input class="flex-1 bg-transparent outline-none text-[14px] placeholder:text-[#8893a0]" style="color: var(--plata-text);" placeholder="Pergunte à Plata.IA"><button class="h-8 w-8 flex items-center justify-center rounded" style="color: var(--plata-navy);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send h-5 w-5"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></button></div><p class="text-center text-[12px] mt-2" style="color: var(--plata-muted);">A IA apoia, mas as INs BB são a fonte oficial da informação.</p></div></div></div></div></div></main><footer class="flex items-center justify-center pb-5"><div class="flex items-center gap-1 px-2 py-1.5 rounded-full border bg-white shadow-sm" style="border-color:var(--border)"><button class="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-medium transition" style="color: var(--plata-yellow); background: var(--plata-navy);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe h-3.5 w-3.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>Web</button><button class="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-medium transition" style="color: var(--plata-muted);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-3.5 w-3.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>Microsoft Teams</button><button class="flex items-center gap-2 px-3 py-1.5 rounded-full text-[12px] font-medium transition" style="color: var(--plata-muted);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle h-3.5 w-3.5"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg>WhatsApp</button></div></footer></div><aside class="h-full shrink-0 overflow-hidden border-l" style="border-color: var(--border); background: rgb(250, 251, 252); width: 420px; opacity: 1;"><div class="w-[420px] h-full flex flex-col"><header class="flex items-center justify-between px-5 py-4 border-b" style="border-color: var(--border);"><div class="flex items-center gap-3"><div class="h-9 w-9 rounded-xl flex items-center justify-center" style="background: var(--plata-navy);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap h-4 w-4" style="color: var(--plata-yellow);"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></div><div><h3 class="text-sm font-semibold" style="color: var(--plata-text);">Observabilidade</h3><p class="text-[11px]" style="color: var(--plata-muted);">Rastreio em tempo real das chamadas da IA</p></div></div><button class="p-2 rounded-lg hover:bg-black/5" style="color: var(--plata-muted);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-4 w-4"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></header><div class="grid grid-cols-3 gap-2 px-5 py-4 border-b" style="border-color: var(--border);"><div class="rounded-xl border px-3 py-2" style="border-color: var(--border); background: rgb(255, 255, 255);"><div class="text-[10px] uppercase tracking-wider" style="color: var(--plata-muted);">Chamadas</div><div class="text-base font-semibold" style="color: var(--plata-text);">6</div></div><div class="rounded-xl border px-3 py-2" style="border-color: var(--border); background: rgb(255, 255, 255);"><div class="text-[10px] uppercase tracking-wider" style="color: var(--plata-muted);">Sucesso</div><div class="text-base font-semibold" style="color: var(--plata-text);">83%</div></div><div class="rounded-xl border px-3 py-2" style="border-color: var(--border); background: rgb(255, 255, 255);"><div class="text-[10px] uppercase tracking-wider" style="color: var(--plata-muted);">Latência</div><div class="text-base font-semibold" style="color: var(--plata-text);">1.2s</div></div></div><div class="flex-1 overflow-y-auto scrollbar-thin px-3 py-3 space-y-1.5"><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.78 0.16 200) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-brain h-4 w-4" style="color: oklch(0.78 0.16 200);"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M19.938 10.5a4 4 0 0 1 .585.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M19.967 17.484A4 4 0 0 1 18 18"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.78 0.16 200); background-color: color-mix(in oklab, oklch(0.78 0.16 200) 15%, transparent);">LLM</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check h-3.5 w-3.5" style="color: oklch(0.75 0.18 145);"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">1.2s</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">GPT-4 Turbo · completion</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">Tokens: 412 in / 186 out · $0.0042</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.72 0.18 295) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench h-4 w-4" style="color: oklch(0.72 0.18 295);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.72 0.18 295); background-color: color-mix(in oklab, oklch(0.72 0.18 295) 15%, transparent);">TOOL</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check h-3.5 w-3.5" style="color: oklch(0.75 0.18 145);"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">340ms</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">tool: get_customer_orders</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">args: { customer: 'Acme Corp', days: 30 }</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.75 0.16 145) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database h-4 w-4" style="color: oklch(0.75 0.16 145);"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.75 0.16 145); background-color: color-mix(in oklab, oklch(0.75 0.16 145) 15%, transparent);">RAG</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check h-3.5 w-3.5" style="color: oklch(0.75 0.18 145);"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">118ms</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">RAG · vector search</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">collection: knowledge_base · top_k: 5</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.72 0.18 295) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench h-4 w-4" style="color: oklch(0.72 0.18 295);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.72 0.18 295); background-color: color-mix(in oklab, oklch(0.72 0.18 295) 15%, transparent);">TOOL</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check h-3.5 w-3.5" style="color: oklch(0.75 0.18 145);"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">2.1s</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">tool: generate_pdf_report</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">template: monthly_summary</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform rotate-90" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button><div class="border-t px-3 py-2.5 text-[11px] space-y-1.5" style="border-color: var(--border); height: auto; opacity: 1;"><div class="flex justify-between" style="color: var(--plata-muted);"><span>Timestamp</span><span class="font-mono">09:42:11</span></div></div></div><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.72 0.18 295) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench h-4 w-4" style="color: oklch(0.72 0.18 295);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.72 0.18 295); background-color: color-mix(in oklab, oklch(0.72 0.18 295) 15%, transparent);">TOOL</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-x h-3.5 w-3.5" style="color: oklch(0.7 0.22 25);"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="m9 9 6 6"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">812ms</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">tool: send_email</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">to: contato@acme.com</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></div><div class="rounded-xl border overflow-hidden bg-white" style="border-color: var(--border);"><button class="w-full flex items-start gap-3 px-3 py-2.5 hover:bg-black/[0.02] text-left"><div class="h-8 w-8 rounded-lg shrink-0 flex items-center justify-center" style="background-color: color-mix(in oklab, oklch(0.72 0.18 295) 18%, transparent);"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench h-4 w-4" style="color: oklch(0.72 0.18 295);"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></div><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><span class="text-[9px] font-bold tracking-widest px-1.5 py-0.5 rounded" style="color: oklch(0.72 0.18 295); background-color: color-mix(in oklab, oklch(0.72 0.18 295) 15%, transparent);">TOOL</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check h-3.5 w-3.5" style="color: oklch(0.75 0.18 145);"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span class="text-[10px] ml-auto" style="color: var(--plata-muted);">640ms</span></div><div class="text-[13px] font-medium mt-1 truncate" style="color: var(--plata-text);">tool: send_email (retry)</div><div class="text-[11px] truncate" style="color: var(--plata-muted);">to: contato@acme.com</div></div><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right h-4 w-4 transition-transform" style="color: var(--plata-muted);"><path d="m9 18 6-6-6-6"></path></svg></button></div></div><footer class="px-5 py-3 border-t text-[11px] flex items-center justify-between" style="border-color: var(--border); color: var(--plata-muted);"><span class="flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Stream ativo</span><span>session_a8f3b9c</span></footer></div></aside></div><!--/$--><script src="primeira_tela_arquivos/lovable.js" type="module"></script>
+<aside id="lovable-badge" role="complementary" dir="ltr" lang="en" aria-label="Edit with Lovable">
+	<a id="lovable-badge-cta" target="_blank" href="https://lovable.dev/projects/2f4d4acb-168e-47df-8e0c-ebc95f237733?utm_source=lovable-badge" rel="noopener nofollow" aria-label="Edit with Lovable">
+		<span id="lovable-badge-text">Edit with</span>
+		<svg xmlns="http://www.w3.org/2000/svg" width="52" height="16" fill="none" viewBox="0 0 52 16">
+  <path fill="#FCFBF8" fill-rule="evenodd" d="M20.318 5.25c.643 0 1.206.14 1.69.418a2.81 2.81 0 0 1 1.118 1.191c.266.513.4 1.115.4 1.807s-.134 1.296-.4 1.812a2.81 2.81 0 0 1-1.118 1.193c-.484.278-1.047.418-1.69.418s-1.208-.14-1.695-.418a2.85 2.85 0 0 1-1.125-1.193c-.262-.516-.393-1.12-.393-1.812s.131-1.294.393-1.807a2.848 2.848 0 0 1 1.125-1.191c.487-.279 1.052-.418 1.695-.418Zm0 1.425c-.27 0-.504.076-.7.228-.193.147-.34.37-.443.67-.102.295-.153.66-.153 1.093 0 .435.05.801.153 1.1.102.3.25.524.443.676.196.147.43.22.7.22.27 0 .502-.073.694-.22.193-.152.341-.375.443-.67.103-.299.153-.667.153-1.106 0-.65-.112-1.145-.337-1.481a1.08 1.08 0 0 0-.953-.51ZM32.7 5.25c.61 0 1.127.1 1.549.3.422.197.74.48.953.849.217.368.325.809.325 1.32v2.704c0 .29.02.562.062.812.044.245.108.4.19.466V12h-1.935a5.895 5.895 0 0 1-.105-.684 7.745 7.745 0 0 1-.02-.228 2.293 2.293 0 0 1-.151.203c-.205.242-.47.437-.793.584-.32.143-.685.215-1.094.215-.406 0-.77-.08-1.094-.24a1.845 1.845 0 0 1-.756-.682 1.984 1.984 0 0 1-.27-1.045c0-.606.178-1.069.535-1.388.356-.324.87-.534 1.542-.633l1.125-.16c.225-.032.403-.074.534-.123a.622.622 0 0 0 .288-.196.549.549 0 0 0 .093-.327.65.65 0 0 0-.11-.367.702.702 0 0 0-.32-.27c-.14-.07-.31-.105-.51-.105-.32 0-.576.083-.768.251-.193.164-.298.39-.314.676h-1.923c.016-.434.147-.82.393-1.155.25-.34.596-.604 1.039-.792.442-.189.954-.283 1.535-.283Zm.99 3.498a.98.98 0 0 1-.215.14 2.49 2.49 0 0 1-.584.178l-.473.092c-.315.061-.553.156-.713.283-.155.127-.233.305-.233.534 0 .23.084.412.252.547.168.135.383.203.645.203s.494-.058.694-.173c.201-.118.355-.282.461-.49.11-.21.166-.448.166-.714v-.6Zm4.526-2.375c.065-.125.138-.243.221-.349.197-.25.437-.44.719-.571.282-.135.6-.203.952-.203.528 0 .988.138 1.377.412.389.275.688.67.896 1.186.21.512.314 1.12.314 1.824 0 .7-.107 1.309-.32 1.825-.213.512-.518.906-.915 1.18-.393.275-.854.412-1.383.412-.352 0-.667-.062-.946-.184a1.832 1.832 0 0 1-.7-.554 2.2 2.2 0 0 1-.234-.383V12h-1.843V3h1.862v3.373Zm1.284.296c-.274 0-.51.085-.707.253-.192.163-.338.397-.436.7a3.376 3.376 0 0 0-.148 1.05c0 .406.05.759.148 1.058.098.299.243.53.436.694.197.164.433.246.707.246.279 0 .512-.082.7-.246.193-.164.336-.395.43-.694.099-.3.148-.652.148-1.058 0-.405-.05-.757-.147-1.056-.095-.299-.238-.53-.43-.694a1.015 1.015 0 0 0-.7-.253Zm9.416-1.419c.602 0 1.136.131 1.604.393.466.262.829.643 1.086 1.143.263.5.394 1.097.394 1.794 0 .25-.002.449-.006.596H47.51c.018.288.071.538.164.75a1.3 1.3 0 0 0 .491.596c.214.13.465.196.757.196.319 0 .583-.082.792-.246.209-.167.34-.403.393-.706h1.862a2.48 2.48 0 0 1-.485 1.235 2.54 2.54 0 0 1-1.051.805c-.439.188-.949.283-1.53.283-.655 0-1.225-.125-1.708-.375a2.672 2.672 0 0 1-1.13-1.143c-.267-.508-.4-1.137-.4-1.887 0-.712.14-1.327.418-1.843a2.86 2.86 0 0 1 1.155-1.186c.491-.27 1.051-.405 1.678-.405Zm-.044 1.345c-.274 0-.516.068-.725.203a1.29 1.29 0 0 0-.479.59 2.045 2.045 0 0 0-.132.498h2.562a1.873 1.873 0 0 0-.138-.602 1.061 1.061 0 0 0-.418-.516 1.243 1.243 0 0 0-.67-.173Z" clip-rule="evenodd"></path>
+  <path fill="#FCFBF8" d="m26.605 9.995 1.342-4.566h1.924L27.628 12h-2.07l-2.33-6.57h1.98l1.397 4.565Zm-13.013.143h2.256c1.632 0 1.421 1.837 1.418 1.861h-5.603V3h1.93v7.138Zm31.516 1.861h-1.862V3h1.862v8.999Z"></path>
+  <path fill="url(#a)" fill-rule="evenodd" d="M2.7 3c1.492 0 2.7 1.192 2.7 2.663v1.012h.9c1.49 0 2.7 1.192 2.7 2.662S7.791 12 6.3 12H0V5.663C0 4.193 1.209 3 2.7 3Z" clip-rule="evenodd"></path>
+  <defs>
+    <radialGradient id="a" cx="0" cy="0" r="1" gradientTransform="matrix(-1.54236 7.07838 -10.231 -2.15602 4.627 5.022)" gradientUnits="userSpaceOnUse">
+      <stop offset=".106" stop-color="#FE7B02"></stop>
+      <stop offset=".394" stop-color="#FE3F21"></stop>
+      <stop offset=".608" stop-color="#F858BC"></stop>
+      <stop offset=".929" stop-color="#575ECF"></stop>
+    </radialGradient>
+  </defs>
+</svg>
+
+
+	</a>
+	
+	<span id="lovable-badge-divider" aria-hidden="true"></span>
+	
+	<button id="lovable-badge-close" aria-label="Dismiss" title="Dismiss" type="button">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 16 16" aria-hidden="true">
+			<path d="M10.646 4.646a.5.5 0 1 1 .707.708L8.707 8l2.646 2.646a.5.5 0 1 1-.707.707L8 8.707l-2.646 2.646a.5.5 0 1 1-.708-.707L7.293 8 4.646 5.354a.5.5 0 1 1 .708-.708L8 7.293l2.646-2.647Z"></path>
+		</svg>
+	</button>
+</aside>
+<script>
+	// Don't show the lovable-badge if the page is in an iframe or if it's being rendered by puppeteer (screenshot service)
+	if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+		// the page is in an iframe
+		var badge = document.getElementById('lovable-badge');
+		if (badge) {
+			badge.style.display = 'none';
+		}
+	}
+
+	// Add click event listener to close button with animation
+	var closeButton = document.getElementById('lovable-badge-close');
+	if (closeButton) {
+		closeButton.addEventListener('click', function(event) {
+			event.preventDefault();
+			event.stopPropagation();
+			var badge = document.getElementById('lovable-badge');
+			if (badge) {
+				badge.classList.add('closing');
+				setTimeout(function() {
+					if (badge) {
+						badge.style.display = 'none';
+					}
+				}, 240);
+			}
+		});
+	}
+</script>
+</body></html>
